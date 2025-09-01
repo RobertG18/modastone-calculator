@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modastone Angebot - Interaktiver Calculator v2.1</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .section {
+            margin-bottom: 30px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .section-header {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .section-content {
+            padding: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #34495e;
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        tr:hover {
+            background-color: #e8f4f8;
+        }
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        .price {
+            font-weight: bold;
+            color: #27ae60;
+        }
+        .total-row {
+            background-color: #2c3e50 !important;
+            color: white;
+            font-weight: bold;
+        }
+        .summary-box {
+            background: linear-gradient(135deg, #27ae60, #229954);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 20px;
+            box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
+        }
+        .summary-box h3 {
+            margin-top: 0;
+            color: white;
+            font-size: 24px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        .option-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .option-box {
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid;
+        }
+        .option1 {
+            border-color: #3498db;
+            background-color: #ebf3fd;
+        }
+        .option2 {
+            border-color: #e74c3c;
+            background-color: #fdf2f2;
+        }
+        .option-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .option1 .option-title {
+            color: #3498db;
+        }
+        .option2 .option-title {
+            color: #e74c3c;
+        }
+        .total-price {
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 15px;
+            padding: 10px;
+            background-color: rgba(255,255,255,0.2);
+            border-radius: 5px;
+        }
+        .export-btn {
+            background: linear-gradient(135deg, #27ae60, #229954);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 20px 10px;
+            transition: all 0.3s ease;
+        }
+        .export-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .button-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .module-group {
+            margin-bottom: 15px;
+        }
+        .module-name {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .module-description {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-left: 25px;
+        }
+        .summary-box .module-name {
+            color: white;
+            font-size: 18px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+        .summary-box .module-description {
+            color: #e8f8f5;
+            font-size: 20px;
+            font-weight: bold;
+            margin-left: 0;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏢 Modastone Angebot - Interaktiver Calculator</h1>
+        
+        <div class="section">
+            <div class="section-header">📋 Modulauswahl</div>
+            <div class="section-content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Angebotstyp</th>
+                            <th>Modul</th>
+                            <th>Leistung</th>
+                            <th>Option 1 (Klassisch)</th>
+                            <th>Option 2 (Hybrid)</th>
+                            <th>Auswahl</th>
+                        </tr>
+                    </thead>
+                    <tbody id="modulesTable">
+                        <!-- Portfolio-Webseite Module -->
+                        <tr class="module-group">
+                            <td rowspan="6"><strong>Portfolio-Webseite</strong></td>
+                            <td>Konzept & Design</td>
+                            <td>Konzept & Design (inkl. Wireframes, Moodboards)</td>
+                            <td class="price">800 €</td>
+                            <td class="price">800 €</td>
+                            <td><input type="checkbox" class="checkbox" data-module="portfolio-design" data-price1="800" data-price2="800" checked></td>
+                        </tr>
+                        <tr>
+                            <td>Entwicklung</td>
+                            <td>Entwicklung einer responsiven Website (ca. 6–8 Seiten)</td>
+                            <td class="price">2.200 €</td>
+                            <td class="price">2.200 €</td>
+                            <td><input type="checkbox" class="checkbox" data-module="portfolio-dev" data-price1="2200" data-price2="2200" checked></td>
+                        </tr>
+                        <tr>
+                            <td>Basis-SEO</td>
+                            <td>Basis-SEO (Struktur, Metadaten, Pagespeed, Google Indexierung)</td>
+                            <td class="price">600 €</td>
+                            <td class="price">600 €</td>
+                            <td><input type="checkbox" class="checkbox" data-module="portfolio-seo" data-price1="600" data-price2="600" checked></td>
+                        </tr>
+                        <tr>
+                            <td>Content-Integration</td>
+                            <td>Content-Integration (Texte & Bilder von Modastone)</td>
+                            <td class="price">500 €</td>
+                            <td class="price">500 €</td>
+                            <td><input type="checkbox" class="checkbox" data-module="portfolio-content" data-price1="500" data-price2="500" checked></td>
+                        </tr>
+                        <tr>
+                            <td>Domain & Hosting</td>
+                            <td>Domain, Hosting & Security-Setup</td>
+                            <td class="price">400 €</td>
+                            <td class="price">400 €</td>
+                            <td><input type="checkbox" class="checkbox" data-module="portfolio-hosting" data-price1="400" data-price2="400" checked></td>
+                        </tr>
+                        <tr class="total-row">
+                            <td><strong>SUMME Portfolio</strong></td>
+                            <td><strong>Portfolio-Webseite Gesamt</strong></td>
+                            <td class="price" id="portfolio-total-1">4.500 €</td>
+                            <td class="price" id="portfolio-total-2">4.500 €</td>
+                            <td></td>
+                        </tr>
+                        
+                        <!-- Online-Store Module -->
+                        <tr class="module-group">
+                            <td rowspan="9"><strong>Online-Store</strong></td>
+                            <td>Konzeption</td>
+                            <td>Konzeption Shop-Architektur</td>
+                            <td class="price">1.000 €</td>
+                            <td class="price">1.000 €</td>
+                            <td><input type="checkbox" class="checkbox" data-module="store-concept" data-price1="1000" data-price2="1000" checked></td>
+                        </tr>
+                        <tr>
+                            <td>UX/UI Design</td>
+                            <td>UX/UI Design (Startseite, Kategorie, Produktseiten, Checkout)</td>
+                            <td class="price">2.000 €</td>
+                            <td class="price">2.000 €</td>
+                            <td><input type="checkbox" class="checkbox" data-module="store-design" data-price1="2000" data-price2="2000" checked></td>
+                        </tr>
+                        <tr>
+                            <td>Technische Umsetzung</td>
+                            <td>Technische Umsetzung Shopify (inkl. Payment, Versand, rechtliche Seiten)</td>
+                            <td class="price">4.500 €</td>
+                            <td class="price">1.500 €</td>
+                            <td><input type="checkbox" class="checkbox" data-module="store-tech" data-price1="4500" data-price2="1500" checked></td>
+                        </tr>
+                        <tr>
+                            <td>Produktintegration</td>
+                            <td>Produktintegration (bis 20 Produkte, inkl. KI-optimierte Texte)</td>
+                            <td class="price">1.200 €</td>
+                            <td class="price">1.200 €</td>
+                            <td><input type="checkbox" class="checkbox" data-module="store-products" data-price1="1200" data-price2="1200" checked></td>
+                        </tr>
+                        <tr>
+                            <td>SEO-Basis</td>
+                            <td>SEO-Basis (Struktur, Indexierung, Rich Snippets)</td>
+                            <td class="price">800 €</td>
+                            <td class="price">800 €</td>
+                            <td><input type="checkbox" class="checkbox" data-module="store-seo" data-price1="800" data-price2="800" checked></td>
+                        </tr>
+                        <tr>
+                            <td>Newsletter-Setup</td>
+                            <td>Newsletter-Setup (Welcome Flow, Automatisierung)</td>
+                            <td class="price">800 €</td>
+                            <td class="price">800 €</td>
+                            <td><input type="checkbox" class="checkbox" data-module="store-newsletter" data-price1="800" data-price2="800" checked></td>
+                        </tr>
+                        <tr>
+                            <td>Analytics & Tracking</td>
+                            <td>Analytics & Tracking (Google Analytics 4, Meta Pixel)</td>
+                            <td class="price">700 €</td>
+                            <td class="price">700 €</td>
+                            <td><input type="checkbox" class="checkbox" data-module="store-analytics" data-price1="700" data-price2="700" checked></td>
+                        </tr>
+                        <tr>
+                            <td>Projektmanagement</td>
+                            <td>Projektmanagement & Testing</td>
+                            <td class="price">1.000 €</td>
+                            <td class="price">1.000 €</td>
+                            <td><input type="checkbox" class="checkbox" data-module="store-pm" data-price1="1000" data-price2="1000" checked></td>
+                        </tr>
+                        <tr class="total-row">
+                            <td><strong>SUMME Store</strong></td>
+                            <td><strong>Online-Store Setup Gesamt</strong></td>
+                            <td class="price" id="store-total-1">11.000 €</td>
+                            <td class="price" id="store-total-2">8.000 €</td>
+                            <td></td>
+                        </tr>
+                        
+                        <!-- Laufendes Management Module -->
+                        <tr class="module-group">
+                            <td rowspan="7"><strong>Laufendes Management</strong></td>
+                            <td>Shop-Pflege</td>
+                            <td>Shop-Pflege & Content (Produktupdates, Landingpages, Bilder)</td>
+                            <td class="price">800 €/Monat</td>
+                            <td class="price">0 €/Monat</td>
+                            <td><input type="checkbox" class="checkbox" data-module="mgmt-shop" data-price1="800" data-price2="0" data-monthly="true" checked></td>
+                        </tr>
+                        <tr>
+                            <td>SEO-Optimierung</td>
+                            <td>SEO-Optimierung (Keyword-Monitoring, Onpage-Optimierungen)</td>
+                            <td class="price">900 €/Monat</td>
+                            <td class="price">0 €/Monat</td>
+                            <td><input type="checkbox" class="checkbox" data-module="mgmt-seo" data-price1="900" data-price2="0" data-monthly="true" checked></td>
+                        </tr>
+                        <tr>
+                            <td>Newsletter & CRM</td>
+                            <td>Newsletter & CRM (Erstellung & Versand 2–4 Kampagnen/Monat)</td>
+                            <td class="price">800 €/Monat</td>
+                            <td class="price">0 €/Monat</td>
+                            <td><input type="checkbox" class="checkbox" data-module="mgmt-newsletter" data-price1="800" data-price2="0" data-monthly="true" checked></td>
+                        </tr>
+                        <tr>
+                            <td>Automatisierungen</td>
+                            <td>Automatisierungen (Winback, Cross-Sell, Birthday-Mail)</td>
+                            <td class="price">800 €/Monat</td>
+                            <td class="price">0 €/Monat</td>
+                            <td><input type="checkbox" class="checkbox" data-module="mgmt-automation" data-price1="800" data-price2="0" data-monthly="true" checked></td>
+                        </tr>
+                        <tr>
+                            <td>Social Media</td>
+                            <td>Social Media Content (Planung & Posting IG/FB/TikTok)</td>
+                            <td class="price">1.200 €/Monat</td>
+                            <td class="price">0 €/Monat</td>
+                            <td><input type="checkbox" class="checkbox" data-module="mgmt-social" data-price1="1200" data-price2="0" data-monthly="true" checked></td>
+                        </tr>
+                        <tr>
+                            <td>Performance Marketing</td>
+                            <td>Performance Marketing (Meta/Google Ads Management)</td>
+                            <td class="price">1.500 €/Monat</td>
+                            <td class="price">0 €/Monat</td>
+                            <td><input type="checkbox" class="checkbox" data-module="mgmt-marketing" data-price1="1500" data-price2="0" data-monthly="true" checked></td>
+                        </tr>
+                        <tr class="total-row">
+                            <td><strong>SUMME Management</strong></td>
+                            <td><strong>Laufendes Management Gesamt</strong></td>
+                            <td class="price" id="mgmt-total-1">6.200 €/Monat</td>
+                            <td class="price" id="mgmt-total-2">0 €/Monat</td>
+                            <td></td>
+                        </tr>
+                        
+                        <!-- Revenue Share -->
+                        <tr>
+                            <td><strong>Revenue Share</strong></td>
+                            <td>Revenue Share</td>
+                            <td>Fortlaufende Betreuung ohne Fixhonorar</td>
+                            <td class="price">0 €</td>
+                            <td class="price">Revenue Share</td>
+                            <td><input type="checkbox" class="checkbox" data-module="revenue-share" data-price1="0" data-price2="0" data-revenue-share="true" checked></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div class="option-comparison">
+            <div class="option-box option1">
+                <div class="option-title">Option 1 - Klassisches Auftragsmodell</div>
+                <div class="module-group">
+                    <div class="module-name">Einmalige Kosten:</div>
+                    <div class="module-description" id="option1-onetime">14.500 €</div>
+                </div>
+                <div class="module-group">
+                    <div class="module-name">Monatliche Kosten:</div>
+                    <div class="module-description" id="option1-monthly">3.500 €/Monat</div>
+                </div>
+                <div class="module-group">
+                    <div class="module-name">Jahreskosten (12 Monate):</div>
+                    <div class="module-description" id="option1-yearly">56.500 €</div>
+                </div>
+                <div class="total-price" id="option1-total">56.500 €</div>
+            </div>
+            
+            <div class="option-box option2">
+                <div class="option-title">Option 2 - Hybridmodell</div>
+                <div class="module-group">
+                    <div class="module-name">Einmalige Kosten:</div>
+                    <div class="module-description" id="option2-onetime">12.500 €</div>
+                </div>
+                <div class="module-group">
+                    <div class="module-name">Monatliche Kosten:</div>
+                    <div class="module-description" id="option2-monthly">0 €/Monat</div>
+                </div>
+                <div class="module-group">
+                    <div class="module-name">Jahreskosten (12 Monate):</div>
+                    <div class="module-description" id="option2-yearly">12.500 €</div>
+                </div>
+                <div class="total-price" id="option2-total">12.500 € + Revenue Share</div>
+            </div>
+        </div>
+        
+        <div class="summary-box">
+            <h3>💰 Kostenvorteil Option 2</h3>
+            <div class="module-group">
+                <div class="module-name">Einsparung einmalig:</div>
+                <div class="module-description" id="savings-onetime">2.000 €</div>
+            </div>
+            <div class="module-group">
+                <div class="module-name">Einsparung pro Jahr:</div>
+                <div class="module-description" id="savings-yearly">44.000 €</div>
+            </div>
+        </div>
+        
+        <div class="button-container">
+            <button class="export-btn" onclick="exportToExcel()">📊 Als Excel exportieren</button>
+            <button class="export-btn" onclick="printOffer()">🖨️ Angebot drucken</button>
+            <button class="export-btn" onclick="resetSelection()">🔄 Auswahl zurücksetzen</button>
+        </div>
+    </div>
+
+    <script>
+        // Initialisierung
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCalculations();
+            
+            // Event Listener für alle Checkboxen
+            document.querySelectorAll('.checkbox').forEach(checkbox => {
+                checkbox.addEventListener('change', updateCalculations);
+            });
+        });
+
+        function updateCalculations() {
+            let portfolio1 = 0, portfolio2 = 0;
+            let store1 = 0, store2 = 0;
+            let mgmt1 = 0, mgmt2 = 0;
+            let revenueShare = false;
+
+            // Portfolio Module
+            document.querySelectorAll('[data-module^="portfolio-"]').forEach(checkbox => {
+                if (checkbox.checked) {
+                    portfolio1 += parseInt(checkbox.dataset.price1);
+                    portfolio2 += parseInt(checkbox.dataset.price2);
+                }
+            });
+
+            // Store Module
+            document.querySelectorAll('[data-module^="store-"]').forEach(checkbox => {
+                if (checkbox.checked) {
+                    store1 += parseInt(checkbox.dataset.price1);
+                    store2 += parseInt(checkbox.dataset.price2);
+                }
+            });
+
+            // Management Module
+            document.querySelectorAll('[data-module^="mgmt-"]').forEach(checkbox => {
+                if (checkbox.checked) {
+                    mgmt1 += parseInt(checkbox.dataset.price1);
+                    mgmt2 += parseInt(checkbox.dataset.price2);
+                }
+            });
+
+            // Revenue Share
+            const revenueCheckbox = document.querySelector('[data-module="revenue-share"]');
+            revenueShare = revenueCheckbox.checked;
+
+            // Update Anzeigen
+            document.getElementById('portfolio-total-1').textContent = formatPrice(portfolio1);
+            document.getElementById('portfolio-total-2').textContent = formatPrice(portfolio2);
+            document.getElementById('store-total-1').textContent = formatPrice(store1);
+            document.getElementById('store-total-2').textContent = formatPrice(store2);
+            document.getElementById('mgmt-total-1').textContent = formatPrice(mgmt1) + '/Monat';
+            document.getElementById('mgmt-total-2').textContent = formatPrice(mgmt2) + '/Monat';
+
+            // Gesamtkosten berechnen
+            const onetime1 = portfolio1 + store1;
+            const onetime2 = portfolio2 + store2;
+            const yearly1 = onetime1 + (mgmt1 * 12);
+            const yearly2 = onetime2 + (mgmt2 * 12);
+
+            // Option 1 Update
+            document.getElementById('option1-onetime').textContent = formatPrice(onetime1);
+            document.getElementById('option1-monthly').textContent = formatPrice(mgmt1) + '/Monat';
+            document.getElementById('option1-yearly').textContent = formatPrice(yearly1);
+            document.getElementById('option1-total').textContent = formatPrice(yearly1);
+
+            // Option 2 Update
+            document.getElementById('option2-onetime').textContent = formatPrice(onetime2);
+            document.getElementById('option2-monthly').textContent = formatPrice(mgmt2) + '/Monat';
+            document.getElementById('option2-yearly').textContent = formatPrice(yearly2);
+            document.getElementById('option2-total').textContent = formatPrice(yearly2) + (revenueShare ? ' + Revenue Share' : '');
+
+            // Einsparungen berechnen
+            const savingsOnetime = onetime1 - onetime2;
+            const savingsYearly = yearly1 - yearly2;
+
+            document.getElementById('savings-onetime').textContent = formatPrice(savingsOnetime);
+            document.getElementById('savings-yearly').textContent = formatPrice(savingsYearly);
+        }
+
+        function formatPrice(price) {
+            return new Intl.NumberFormat('de-DE', {
+                style: 'currency',
+                currency: 'EUR',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(price);
+        }
+
+        function exportToExcel() {
+            // Erstelle CSV-Daten
+            let csvContent = "Modastone Angebot - Kalkulation\n\n";
+            csvContent += "Angebotstyp,Modul,Leistung,Option 1,Option 2,Auswahl\n";
+            
+            document.querySelectorAll('tbody tr').forEach(row => {
+                const cells = row.querySelectorAll('td');
+                if (cells.length >= 6) {
+                    const checkbox = cells[5].querySelector('.checkbox');
+                    const isChecked = checkbox ? (checkbox.checked ? 'JA' : 'NEIN') : '';
+                    
+                    csvContent += `"${cells[0].textContent}","${cells[1].textContent}","${cells[2].textContent}","${cells[3].textContent}","${cells[4].textContent}","${isChecked}"\n`;
+                }
+            });
+            
+            csvContent += `\n\nGESAMTKALKULATION\n`;
+            csvContent += `Option 1 - Einmalige Kosten,${document.getElementById('option1-onetime').textContent}\n`;
+            csvContent += `Option 1 - Monatliche Kosten,${document.getElementById('option1-monthly').textContent}\n`;
+            csvContent += `Option 1 - Jahreskosten,${document.getElementById('option1-yearly').textContent}\n`;
+            csvContent += `Option 2 - Einmalige Kosten,${document.getElementById('option2-onetime').textContent}\n`;
+            csvContent += `Option 2 - Monatliche Kosten,${document.getElementById('option2-monthly').textContent}\n`;
+            csvContent += `Option 2 - Jahreskosten,${document.getElementById('option2-yearly').textContent}\n`;
+            csvContent += `Einsparung Option 2,${document.getElementById('savings-yearly').textContent}\n`;
+
+            // Download CSV
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', 'Modastone_Angebot_Kalkulation.csv');
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function printOffer() {
+            window.print();
+        }
+
+        function resetSelection() {
+            document.querySelectorAll('.checkbox').forEach(checkbox => {
+                checkbox.checked = true;
+            });
+            updateCalculations();
+        }
+    </script>
+</body>
+</html>
